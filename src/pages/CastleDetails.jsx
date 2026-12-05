@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
 import GoogleMaps from "../components/GoogleMaps";
 
 function CastleDetails({ castle }) {
@@ -7,6 +7,8 @@ function CastleDetails({ castle }) {
   castle.data.preview
     ? (src = castle.data.preview.source)
     : (src = "/assets/no-image.png");
+
+  const newSrc = src.replace(/\/\d+px-/, "/500px-");
 
   let text;
   castle.data.wikipedia_extracts
@@ -29,7 +31,7 @@ function CastleDetails({ castle }) {
           <div className="max-md:row-start-1 max-md:row-end-2">
             <img
               className="max-h-[300px] max-w-[90%] border-[2px] border-primary drop-shadow-[-4px_4px_4px_rgba(0,0,0,0.25)]"
-              src={src}
+              src={newSrc}
               alt={castle.data.name}
             />
           </div>
