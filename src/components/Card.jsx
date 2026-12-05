@@ -6,11 +6,13 @@ function Card({ chateau }) {
     ? (src = chateau.data.preview.source)
     : (src = "/assets/no-image.png");
 
+  const newSrc = src.replace(/\/\d+px-/, "/500px-");
+
   return (
     <>
       <img
         className="h-full w-full object-cover rounded"
-        src={src}
+        src={newSrc}
         alt="image chateau"
       />
     </>
